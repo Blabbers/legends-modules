@@ -61,21 +61,24 @@ namespace Fungus
         public void RefreshPortrait()
         {
             // Refresh only if theres only one portrait
-            if (character.Portraits != null)
+            if (character != null)
             {
-                var currentPortraitIsListed = false;
-                for (int i = 0; i < character.Portraits.Count; i++)
+                if (character.Portraits != null)
                 {
-                    var otherPortrait = character.Portraits[i];
-                    if (otherPortrait == portrait)
+                    var currentPortraitIsListed = false;
+                    for (int i = 0; i < character.Portraits.Count; i++)
                     {
-                        currentPortraitIsListed = true;
-                        break;
+                        var otherPortrait = character.Portraits[i];
+                        if (otherPortrait == portrait)
+                        {
+                            currentPortraitIsListed = true;
+                            break;
+                        }
                     }
-                }
-                if (!currentPortraitIsListed || character.Portraits.Count == 1)
-                {
-                    portrait = GetPortraits()[0];
+                    if (!currentPortraitIsListed || character.Portraits.Count == 1)
+                    {
+                        portrait = GetPortraits()[0];
+                    }
                 }
             }
         }
