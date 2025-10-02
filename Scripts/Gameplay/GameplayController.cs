@@ -204,7 +204,7 @@ namespace Blabbers.Game00
                 var popupQuestion = Singleton.Get<UI_PopupQuestion>();
                 var questionWasShown = popupQuestion && popupQuestion.QuestionWasAnsweredThisLevel;
                 // Extra star based on question
-                if (!alwaysForce3Stars &&  questionWasShown)
+                if (!alwaysForce3Stars && questionWasShown)
                 {
                     var correct = popupQuestion.ChoseCorrectly;
                     stars[1] = new VictoryStar(correct, "star_correctAnswer");
@@ -231,7 +231,9 @@ namespace Blabbers.Game00
                     stars[2] = new VictoryStar(true, "star_dontRepeatLevel");
                 }
 
-                yield return new WaitForSeconds(1f);
+                float delay = GameData.Instance.delayBeforeVictoryScreen;
+                if (delay > 0)
+                    yield return new WaitForSeconds(GameData.Instance.delayBeforeVictoryScreen);
 
                 // Finally shows the victory popup screen
                 Singleton

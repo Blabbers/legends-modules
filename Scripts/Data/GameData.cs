@@ -39,6 +39,7 @@ public class GameData : ScriptableObject
 
     [Title("Other Settings", 0)]
     public bool alwaysShow3Stars = false;
+    public float delayBeforeVictoryScreen = 1;
 
     [Title("Text Configs", 0)]
     public string currentSelectedLangCode = "en";
