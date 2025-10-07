@@ -16,12 +16,10 @@ public class UI_LevelSelect : MonoBehaviour, ISingleton
     public Image pathImage;
 
     public UI_PopupPlayAgainWarning playAgainPopup;
-    public float TotalButtonDropTime => buttonDropInterval *  ButtonMotions.Length;
-
+    public float TotalButtonDropTime => buttonDropInterval * ButtonMotions.Length;
+    public static bool isFirstTime = true;
 
     public UnityEvent OnButtonAnimationFinished;
-
-
 
     private MotionTweenPlayer[] buttonMotions;
     public MotionTweenPlayer[] ButtonMotions
@@ -35,7 +33,7 @@ public class UI_LevelSelect : MonoBehaviour, ISingleton
 
             return buttonMotions;
         }
-    } 
+    }
 
     void OnEnable()
     {
@@ -44,13 +42,19 @@ public class UI_LevelSelect : MonoBehaviour, ISingleton
         pathImageColor.a = 0f;
         pathImage.color = pathImageColor;
         pathImage.DOFade(1f, pathFadeInDuration);
+        playAgainPopup.ShowPopup();
 
         // Start buttons animation
         var buttonAmount = ButtonMotions.Length;
-        Routine.Start(Run());
+
+        if (isFirstTime)
+        {
+            Routine.Start(Run());
+            isFirstTime = false;
+        }
+
         IEnumerator Run()
         {
-            playAgainPopup.ShowPopup();
             for (int i = 0; i < buttonAmount; i++)
             {
                 if (ButtonMotions[i] != null)
@@ -72,11 +76,8 @@ public class UI_LevelSelect : MonoBehaviour, ISingleton
             yield return Routine.WaitSeconds(buttonDropInterval + 0.25f);
 
             OnButtonAnimationFinished?.Invoke();
-
-		}
+        }
     }
 
-    public void OnCreated()
-    {
-    }
+    public void OnCreated() { }
 }
